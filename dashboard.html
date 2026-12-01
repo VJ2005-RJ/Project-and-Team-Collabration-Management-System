@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ProjectHub Dashboard - Live overview of projects, teams, and tasks.">
+  <title>Dashboard &mdash; ProjectHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="access.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="dashboard.html"><span class="brand-mark"></span>ProjectHub</a>
+    <nav class="nav" aria-label="Main">
+      <a href="dashboard.html" class="active" aria-current="page">Dashboard</a>
+      <a href="projects.html">Projects</a>
+      <a href="team.html">Team</a>
+      <a href="tasks.html">Tasks</a>
+      <a href="project-details.html">Project details</a>
+      <a href="reports.html">Workspace</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="logout" href="index.html">Log out</a>
+  </header>
+
+  <main class="page">
+    <div id="phFeedbackRegion" aria-live="polite"></div>
+
+    <div class="page-head">
+      <div>
+        <h1>Dashboard</h1>
+        <p>Live overview of projects, teams, and collaborative tasks</p>
+      </div>
+      <div class="who" data-tooltip="Signed-in profile"><span>V</span>Vaibhav</div>
+    </div>
+
+    <section id="managerStats" class="stats" aria-label="Summary" data-manager-only></section>
+
+    <section class="recent" data-manager-only>
+      <div class="recent-head">
+        <h2>Recent projects</h2>
+        <div class="d-flex gap-3 align-items-center">
+          <a href="reports.html">Open React Workspace &rarr;</a>
+          <a href="projects.html">View all projects</a>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Project name</th>
+              <th>Team</th>
+              <th>Progress</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="managerProjectsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div id="memberDashboard" data-member-only></div>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 ProjectHub &mdash; Project &amp; Team Collaboration System</span>
+    <a href="about.html">Architecture &amp; Syllabus Map</a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="js/models.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/nav.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+</body>
+
+</html>
