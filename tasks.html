@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="tasks.css">
+  <link rel="stylesheet" href="access.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="dashboard.html"><span class="brand-mark"></span>ProjectHub</a>
+    <nav class="nav" aria-label="Main">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="projects.html">Projects</a>
+      <a href="team.html">Team</a>
+      <a href="tasks.html" class="active" aria-current="page">Tasks</a>
+      <a href="project-details.html">Project details</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="logout" href="index.html">Log out</a>
+  </header>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <h1>Tasks Tracker</h1>
+        <p>Assign tasks to teams and view tasks for the currently selected team</p>
+      </div>
+    </div>
+
+    <div class="tasks-layout">
+      <!-- Add Task Form -->
+      <section class="task-form-box" data-manager-only>
+        <h3>Add New Task</h3>
+        <form id="taskForm">
+          <div class="field">
+            <label for="taskTitle">Task Title</label>
+            <input type="text" id="taskTitle" placeholder="e.g., API Route Integration" required>
+          </div>
+          <div class="field">
+            <label for="taskTeamSelect">Assign to Team</label>
+            <select id="taskTeamSelect" required>
+              <!-- Filled dynamically from teamsArray -->
+            </select>
+          </div>
+          <div class="field">
+            <label for="taskAssignSelect">Assign to Member</label>
+            <select id="taskAssignSelect"></select>
+          </div>
+          <button type="submit" class="btn-primary">Add Task</button>
+        </form>
+      </section>
+
+      <!-- Tasks List Filtered by Team -->
+      <section class="tasks-list-box">
+        <div class="tasks-header">
+          <div class="header-left">
+            <h3>Team Tasks</h3>
+            <!-- Filter Dropdown to only see the selected team's tasks -->
+            <select id="filterTeamSelect" class="filter-select" aria-label="Filter tasks by team">
+              <!-- Populated dynamically: All Teams or specific selected team -->
+            </select>
+          </div>
+          <span id="taskStatsPill" class="badge">0 / 0 Done</span>
+        </div>
+        <ul id="taskListContainer" class="tasks-list">
+          <!-- Rendered dynamically for the selected team only -->
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/nav.js" defer></script>
+  <script src="js/tasks.js" defer></script>
+</body>
+</html>
