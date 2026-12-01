@@ -1,0 +1,118 @@
+{
+  "projects": [
+    {
+      "id": "college-website",
+      "title": "College Website",
+      "description": "Development of a modern and responsive college website covering courses, departments, faculty, and events.",
+      "teamId": "team-a",
+      "leader": "Vaibhav Jain",
+      "startDate": "2026-09-01",
+      "deadline": "2026-09-20",
+      "status": "progress",
+      "checklist": [
+        { "id": 1, "text": "Homepage Design & Semantic Markup", "done": true },
+        { "id": 2, "text": "About College Page & Typography", "done": true },
+        { "id": 3, "text": "Department Showcase Grid", "done": true },
+        { "id": 4, "text": "Contact Form & RegExp Validation", "done": true },
+        { "id": 5, "text": "Final Cross-Browser Testing", "done": false }
+      ]
+    },
+    {
+      "id": "mobile-application",
+      "title": "Mobile Application",
+      "description": "A mobile-first web and Android companion application for student announcements and timetable communication.",
+      "teamId": "team-b",
+      "leader": "Rohan Verma",
+      "startDate": "2026-09-03",
+      "deadline": "2026-09-25",
+      "status": "progress",
+      "checklist": [
+        { "id": 1, "text": "Navigation Shell & Auth Flow", "done": true },
+        { "id": 2, "text": "Push Notification Endpoints", "done": true },
+        { "id": 3, "text": "Student Schedule Feed", "done": true },
+        { "id": 4, "text": "Offline Cache Sync", "done": false },
+        { "id": 5, "text": "QA Regression Suite", "done": false }
+      ]
+    },
+    {
+      "id": "student-portal",
+      "title": "Student Portal",
+      "description": "Online portal for managing student profiles, attendance records, and semester course registrations.",
+      "teamId": "team-c",
+      "leader": "Kabir Patel",
+      "startDate": "2026-08-20",
+      "deadline": "2026-09-10",
+      "status": "completed",
+      "checklist": [
+        { "id": 1, "text": "Database Schema & Seed Data", "done": true },
+        { "id": 2, "text": "Role-Based Login Guard", "done": true },
+        { "id": 3, "text": "Course Enrollment Module", "done": true },
+        { "id": 4, "text": "Production Deployment & Audit", "done": true }
+      ]
+    },
+    {
+      "id": "library-management",
+      "title": "Library Management",
+      "description": "Web system for cataloging library books, tracking student issue/return deadlines, and fine alerts.",
+      "teamId": "team-d",
+      "leader": "Vaibhav Jain",
+      "startDate": "2026-09-10",
+      "deadline": "2026-09-30",
+      "status": "pending",
+      "checklist": [
+        { "id": 1, "text": "ISBN Search & Filter Bar", "done": true },
+        { "id": 2, "text": "Book Issue / Return Workflow", "done": true },
+        { "id": 3, "text": "Overdue Email Reminder Job", "done": false },
+        { "id": 4, "text": "Barcode Scanner Integration", "done": false },
+        { "id": 5, "text": "Admin Inventory Export", "done": false }
+      ]
+    }
+  ],
+  "teams": [
+    {
+      "id": "team-a",
+      "name": "Team A",
+      "description": "Frontend Web & UI/UX Development",
+      "members": [
+        { "id": 1, "name": "Vaibhav Jain", "email": "manager@projecthub.com", "role": "Team Lead" },
+        { "id": 2, "name": "Ananya Sharma", "email": "ananya@example.com", "role": "Frontend Engineer" }
+      ]
+    },
+    {
+      "id": "team-b",
+      "name": "Team B",
+      "description": "Mobile Application & API Integration",
+      "members": [
+        { "id": 3, "name": "Rohan Verma", "email": "rohan@example.com", "role": "Android Dev" },
+        { "id": 4, "name": "Priya Mehta", "email": "priya@example.com", "role": "QA Analyst" }
+      ]
+    },
+    {
+      "id": "team-c",
+      "name": "Team C",
+      "description": "Student Portal & Database Architecture",
+      "members": [
+        { "id": 5, "name": "Kabir Patel", "email": "kabir@example.com", "role": "Full Stack Dev" }
+      ]
+    },
+    {
+      "id": "team-d",
+      "name": "Team D",
+      "description": "Library Systems & Automation",
+      "members": []
+    }
+  ],
+  "tasks": [
+    { "id": 101, "title": "Homepage Design Layout", "teamId": "team-a", "projectId": "college-website", "priority": "high", "done": true, "assignedTo": "ananya@example.com" },
+    { "id": 102, "title": "About College Page Markup", "teamId": "team-a", "projectId": "college-website", "priority": "medium", "done": true, "assignedTo": "ananya@example.com" },
+    { "id": 103, "title": "Department Showcase Component", "teamId": "team-a", "projectId": "college-website", "priority": "high", "done": false, "assignedTo": "ananya@example.com" },
+    { "id": 104, "title": "Contact Us Form Verification", "teamId": "team-a", "projectId": "college-website", "priority": "low", "done": false, "assignedTo": "" },
+    { "id": 105, "title": "Mobile App Navigation Testing", "teamId": "team-b", "projectId": "mobile-application", "priority": "high", "done": true, "assignedTo": "priya@example.com" },
+    { "id": 106, "title": "Push Notification Payload Handler", "teamId": "team-b", "projectId": "mobile-application", "priority": "medium", "done": false, "assignedTo": "rohan@example.com" },
+    { "id": 107, "title": "Semester Registration Schema", "teamId": "team-c", "projectId": "student-portal", "priority": "high", "done": true, "assignedTo": "kabir@example.com" },
+    { "id": 108, "title": "Catalog Search Pagination", "teamId": "team-d", "projectId": "library-management", "priority": "medium", "done": false, "assignedTo": "" }
+  ],
+  "activity": [
+    { "id": 1, "action": "PROJECT_CREATED", "actor": "Vaibhav Jain", "detail": "Initialized College Website & 3 peer projects", "timestamp": "2026-09-01T09:00:00Z" }
+  ]
+}

@@ -1,6 +1,7 @@
+'use strict';
+
 /**
- * ProjectHub - Team & member management (needs data.js, auth.js)
- * Changes go through the permission-checked functions in data.js.
+ * ProjectHub - Team & member management (needs data.js, auth.js, nav.js)
  */
 
 function initTeamManagement() {
@@ -14,29 +15,38 @@ function initTeamManagement() {
   const canManageTeams = can('manageTeams');
   const canManageMembers = can('manageMembers');
 
-  const reportError = (err) => alert(err && err.message ? err.message : 'Something went wrong.');
-
-  // Render dropdown options based on teamsArray
   function populateTeamDropdown() {
     if (!teamSelect) return;
+    const prev = teamSelect.value;
     teamSelect.innerHTML = '';
+    if (teamsArray.length === 0) {
+      const emptyOpt = document.createElement('option');
+      emptyOpt.value = '';
+      emptyOpt.textContent = 'Create a team first';
+      teamSelect.appendChild(emptyOpt);
+      return;
+    }
     teamsArray.forEach((team) => {
       const opt = document.createElement('option');
       opt.value = team.id;
       opt.textContent = team.name;
       teamSelect.appendChild(opt);
     });
+    if (prev && findTeam(prev)) teamSelect.value = prev;
   }
 
-  // Render all teams and their registered members from array to DOM
   function renderTeamsList() {
     teamsContainer.innerHTML = '';
+
+    if (teamsArray.length === 0) {
+      teamsContainer.innerHTML = '<p class="empty-notice">No teams exist yet.</p>';
+      return;
+    }
 
     teamsArray.forEach((team) => {
       const card = document.createElement('article');
       card.className = 'team-card';
 
-      // Card Header
       const header = document.createElement('div');
       header.className = 'team-card-header';
       header.innerHTML = `
@@ -48,13 +58,11 @@ function initTeamManagement() {
       `;
       card.appendChild(header);
 
-      // Team Description
       const desc = document.createElement('p');
       desc.className = 'team-desc-text';
       desc.textContent = team.description;
       card.appendChild(desc);
 
-      // Members List
       const memberList = document.createElement('ul');
       memberList.className = 'member-list';
 
@@ -86,26 +94,38 @@ function initTeamManagement() {
     });
   }
 
-  // Delete team / remove member (buttons only exist for managers, and data.js re-checks the role)
-  teamsContainer.addEventListener('click', (e) => {
+  teamsContainer.addEventListener('click', async (e) => {
     const btn = e.target.closest('button[data-action]');
     if (!btn) return;
     try {
       if (btn.dataset.action === 'delete-team') {
-        if (!confirm('Delete this team and all of its tasks? Members of the team will lose their login.')) return;
+        const ok = await openConfirmModal({
+          title: 'Delete Team',
+          message: 'Delete this team and all of its tasks? Members will lose their login if not in another team.',
+          confirmText: 'Delete Team',
+          danger: true
+        });
+        if (!ok) return;
         deleteTeam(btn.dataset.teamId);
+        showFeedback('Team deleted.', 'success');
       } else if (btn.dataset.action === 'remove-member') {
-        if (!confirm('Remove this member? They will lose their login and be unassigned from their tasks.')) return;
+        const ok = await openConfirmModal({
+          title: 'Remove Member',
+          message: 'Remove this member? They will lose their login and be unassigned from their tasks.',
+          confirmText: 'Remove Member',
+          danger: true
+        });
+        if (!ok) return;
         removeMember(btn.dataset.teamId, Number(btn.dataset.memberId));
+        showFeedback('Member removed.', 'success');
       }
       populateTeamDropdown();
       renderTeamsList();
     } catch (err) {
-      reportError(err);
+      showFeedback(err.message, 'danger');
     }
   });
 
-  // Event Listener: Add New Team
   if (teamForm) {
     teamForm.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -115,15 +135,15 @@ function initTeamManagement() {
           description: document.getElementById('teamDesc').value
         });
         teamForm.reset();
+        showFeedback('New team added!', 'success');
         populateTeamDropdown();
         renderTeamsList();
       } catch (err) {
-        reportError(err);
+        showFeedback(err.message, 'danger');
       }
     });
   }
 
-  // Event Listener: Register New Member to a Team (also creates their login)
   if (memberForm) {
     memberForm.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -133,6 +153,7 @@ function initTeamManagement() {
       const password = document.getElementById('memberPassword').value;
 
       try {
+        if (!teamSelect.value) throw new Error('Please create a team first.');
         const pwError = validatePassword(password);
         if (pwError) throw new Error(pwError);
         if (findUser(email)) throw new Error('An account with this email already exists.');
@@ -141,19 +162,24 @@ function initTeamManagement() {
         try {
           await registerUser({ name, email, password, role: ROLES.MEMBER });
         } catch (err) {
-          removeMember(teamSelect.value, member.id); // roll back so team and logins stay in sync
+          removeMember(teamSelect.value, member.id);
           throw err;
         }
         memberForm.reset();
+        showFeedback(`Registered ${name} and created login!`, 'success');
         renderTeamsList();
       } catch (err) {
-        reportError(err);
+        showFeedback(err.message, 'danger');
       }
     });
   }
 
   populateTeamDropdown();
   renderTeamsList();
+  window.addEventListener('projecthub:data-changed', () => {
+    populateTeamDropdown();
+    renderTeamsList();
+  });
 }
 
 document.addEventListener('DOMContentLoaded', initTeamManagement);

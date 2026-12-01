@@ -1,0 +1,21 @@
+{
+  "name": "projecthub",
+  "version": "2.0.0",
+  "description": "ProjectHub - Project & Team Collaboration Management System implementing HTML5, CSS3, Bootstrap, ES6+ OOP, Async JS, jQuery/AJAX, Fetch/XHR, JSON Server, and React.js",
+  "scripts": {
+    "start": "npx serve -l 8000 .",
+    "api": "npx json-server db.json --port 3001"
+  },
+  "keywords": [
+    "html5",
+    "css3",
+    "bootstrap",
+    "javascript",
+    "jquery",
+    "ajax",
+    "json-server",
+    "react",
+    "rbac"
+  ],
+  "license": "MIT"
+}

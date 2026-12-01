@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage ProjectHub teams and register team members with RBAC accounts.">
+  <title>Teams &amp; Members &mdash; ProjectHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="team.css">
+  <link rel="stylesheet" href="access.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="dashboard.html"><span class="brand-mark"></span>ProjectHub</a>
+    <nav class="nav" aria-label="Main">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="projects.html">Projects</a>
+      <a href="team.html" class="active" aria-current="page">Team</a>
+      <a href="tasks.html">Tasks</a>
+      <a href="project-details.html">Project details</a>
+      <a href="reports.html">Workspace</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="logout" href="index.html">Log out</a>
+  </header>
+
+  <main class="page">
+    <div id="phFeedbackRegion" aria-live="polite"></div>
+
+    <div class="page-head">
+      <div>
+        <h1>Team Management</h1>
+        <p>Register members, provision login credentials, and organize project teams</p>
+      </div>
+    </div>
+
+    <div class="actions-grid" data-manager-only>
+      <section class="card-form">
+        <h3>Add New Team</h3>
+        <p class="form-desc">Create a new team persisted in localStorage / JSON Server.</p>
+        <form id="teamForm">
+          <fieldset class="border-0 p-0 m-0">
+            <legend class="visually-hidden">New Team Details</legend>
+            <div class="field">
+              <label for="teamName">Team Name</label>
+              <input type="text" id="teamName" placeholder="e.g., Team Alpha" required minlength="2">
+            </div>
+            <div class="field">
+              <label for="teamDesc">Description / Focus</label>
+              <input type="text" id="teamDesc" placeholder="e.g., Frontend & UI Design" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Team</button>
+          </fieldset>
+        </form>
+      </section>
+
+      <section class="card-form">
+        <h3>Register New Member</h3>
+        <p class="form-desc">Assign member to an existing team and hash their login password.</p>
+        <form id="memberForm">
+          <fieldset class="border-0 p-0 m-0">
+            <legend class="visually-hidden">New Member Registration</legend>
+            <div class="field">
+              <label for="memberName">Full Name</label>
+              <input type="text" id="memberName" placeholder="e.g., Sneha Kulkarni" required minlength="2">
+            </div>
+            <div class="field">
+              <label for="memberEmail">Email Address</label>
+              <input type="email" id="memberEmail" placeholder="e.g., sneha@example.com" required>
+            </div>
+            <div class="field">
+              <label for="memberPassword">Login Password</label>
+              <input type="password" id="memberPassword" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="memberRole">Role</label>
+                <input type="text" id="memberRole" placeholder="e.g., UI/UX Designer" required>
+              </div>
+              <div class="field">
+                <label for="teamSelect">Assign to Team</label>
+                <select id="teamSelect" required></select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Register Member</button>
+          </fieldset>
+        </form>
+      </section>
+    </div>
+
+    <h2 class="section-title">Active Teams &amp; Members</h2>
+    <div id="teamsContainer" class="teams-container"></div>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 ProjectHub &mdash; PBKDF2 Credential Provisioning</span>
+    <a href="tasks.html">Assign Tasks &rarr;</a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="js/models.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/nav.js" defer></script>
+  <script src="js/teams.js" defer></script>
+</body>
+
+</html>
