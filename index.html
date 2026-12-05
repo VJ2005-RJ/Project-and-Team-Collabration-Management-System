@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ProjectHub - Project and Team Collaboration Management System login portal.">
+  <title>ProjectHub &mdash; Log In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="access.css">
+</head>
+
+<body>
+  <main class="split">
+    <section class="brand-side">
+      <div class="brand"><span class="brand-mark"></span>ProjectHub</div>
+      <div>
+        <h1>Keep every project, task and teammate in one place.</h1>
+        <p>Team Collaboration Management System &bull; Role-Based Access Control</p>
+      </div>
+      <span class="tag">&copy; 2026 ProjectHub &bull; Web Development Project</span>
+    </section>
+    <section class="form-side">
+      <form class="login" novalidate>
+        <h2>Log in</h2>
+        <p class="hint">Choose your role, then enter your email and password to open your dashboard.</p>
+        <label for="role">Role</label>
+        <select id="role" required>
+          <option value="" selected disabled>Select your role</option>
+          <option value="manager">Manager</option>
+          <option value="member">Team Member</option>
+        </select>
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" minlength="8" required>
+        <p id="loginError" class="auth-error" role="alert" hidden></p>
+        <button type="submit">Log in</button>
+      </form>
+    </section>
+  </main>
+  <script src="js/models.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</body>
+
+</html>

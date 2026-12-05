@@ -1,3 +1,5 @@
+'use strict';
+
 /**
  * ProjectHub - Authentication, session & role-based access control (RBAC)
  *
@@ -22,54 +24,54 @@ const ROLE_LABELS = { manager: 'Manager', member: 'Team Member' };
 
 // What each role is allowed to do. Checked inside the functions that change data.
 const PERMISSIONS = {
-  manager: ['viewProjects', 'viewTeams', 'viewTasks', 'viewReports', 'manageTeams', 'manageMembers', 'manageTasks', 'updateAnyTask'],
+  manager: ['viewProjects', 'viewTeams', 'viewTasks', 'viewReports', 'manageProjects', 'manageTeams', 'manageMembers', 'manageTasks', 'updateAnyTask'],
   member: ['viewProjects', 'viewTeams', 'viewTasks', 'updateOwnTask']
 };
 
-// Pages limited to certain roles (page file name -> allowed roles). Pages not listed are open to any logged-in user.
+// Pages limited to certain roles (page file name -> allowed roles). Empty = any logged-in user.
 const PAGE_ACCESS = {};
 
 // Demo accounts (hashes only - passwords are listed in README.md).
 const SEED_USERS = [
   {
-    "email": "manager@projecthub.com",
-    "name": "Vaibhav Jain",
-    "role": "manager",
-    "salt": "cwi9/DkziKg56k4pOMMVZw==",
-    "hash": "LtDStXApho5o7/bsq7ngQMCL0gzNOKiP4xb26Mu/ExM=",
-    "iterations": 100000
+    email: 'manager@projecthub.com',
+    name: 'Vaibhav Jain',
+    role: 'manager',
+    salt: 'cwi9/DkziKg56k4pOMMVZw==',
+    hash: 'LtDStXApho5o7/bsq7ngQMCL0gzNOKiP4xb26Mu/ExM=',
+    iterations: 100000
   },
   {
-    "email": "ananya@example.com",
-    "name": "Ananya Sharma",
-    "role": "member",
-    "salt": "lQC91mKLzOEH7nxj2mjpkg==",
-    "hash": "kUXaOqphu3AOgTTlcrEcUgRmsfKw+/o86v+RGfWZuXk=",
-    "iterations": 100000
+    email: 'ananya@example.com',
+    name: 'Ananya Sharma',
+    role: 'member',
+    salt: 'lQC91mKLzOEH7nxj2mjpkg==',
+    hash: 'kUXaOqphu3AOgTTlcrEcUgRmsfKw+/o86v+RGfWZuXk=',
+    iterations: 100000
   },
   {
-    "email": "rohan@example.com",
-    "name": "Rohan Verma",
-    "role": "member",
-    "salt": "mcPAX3CnLdHrulMa24IyLQ==",
-    "hash": "lsOzPRucN1s7ua22TV2d5LgSUarXD6EMcyScWV9jekw=",
-    "iterations": 100000
+    email: 'rohan@example.com',
+    name: 'Rohan Verma',
+    role: 'member',
+    salt: 'mcPAX3CnLdHrulMa24IyLQ==',
+    hash: 'lsOzPRucN1s7ua22TV2d5LgSUarXD6EMcyScWV9jekw=',
+    iterations: 100000
   },
   {
-    "email": "priya@example.com",
-    "name": "Priya Mehta",
-    "role": "member",
-    "salt": "PEbxBdA11xe/MTaCzdAZzw==",
-    "hash": "72k1J+ocQdUNdkChf+Cjhoxo9K1BrEpALzUSp9LT8Wc=",
-    "iterations": 100000
+    email: 'priya@example.com',
+    name: 'Priya Mehta',
+    role: 'member',
+    salt: 'PEbxBdA11xe/MTaCzdAZzw==',
+    hash: '72k1J+ocQdUNdkChf+Cjhoxo9K1BrEpALzUSp9LT8Wc=',
+    iterations: 100000
   },
   {
-    "email": "kabir@example.com",
-    "name": "Kabir Patel",
-    "role": "member",
-    "salt": "d1rmMx19dGX1vmBOj4+6fQ==",
-    "hash": "3dU/wbpQ6BTJmrAl8iIEIZwwitYtLj5pb4vahtbS7RI=",
-    "iterations": 100000
+    email: 'kabir@example.com',
+    name: 'Kabir Patel',
+    role: 'member',
+    salt: 'd1rmMx19dGX1vmBOj4+6fQ==',
+    hash: '3dU/wbpQ6BTJmrAl8iIEIZwwitYtLj5pb4vahtbS7RI=',
+    iterations: 100000
   }
 ];
 
@@ -166,7 +168,9 @@ async function registerUser({ name, email, password, role = ROLES.MEMBER }) {
   requirePermission('manageMembers');
   const cleanEmail = normalizeEmail(email);
   const cleanName = String(name || '').trim();
+  const emailPattern = typeof EMAIL_REGEX !== 'undefined' ? EMAIL_REGEX : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   if (!cleanName || !cleanEmail) throw new Error('Name and email are required.');
+  if (!emailPattern.test(cleanEmail)) throw new Error('Please enter a valid email address.');
   if (role !== ROLES.MEMBER) throw new PermissionError('Only Team Member accounts can be created here.');
   const pwError = validatePassword(password);
   if (pwError) throw new Error(pwError);
@@ -229,6 +233,7 @@ async function login(email, password, role) {
     return { ok: false, error: 'Incorrect email or password.' };
   }
   if (user.role !== role) {
+    recordFailedAttempt();
     return { ok: false, error: `This account is not a ${ROLE_LABELS[role]} account. Please choose the correct role.` };
   }
 
@@ -270,7 +275,7 @@ function currentUser() {
 
 function can(action) {
   const user = getSession();
-  return !!user && (PERMISSIONS[user.role] || []).includes(action);
+  return Boolean(user) && (PERMISSIONS[user.role] || []).includes(action);
 }
 
 function requirePermission(action) {
@@ -324,15 +329,28 @@ function renderUserBadge(session) {
     role.className = 'who-role';
     role.textContent = roleLabel;
     whoBadge.append(avatar, document.createTextNode(session.name), role);
-    return;
   }
 
   const logoutLink = document.querySelector('.topbar a.logout');
-  if (logoutLink) {
+  if (logoutLink && !document.querySelector('.topbar-meta')) {
+    const meta = document.createElement('div');
+    meta.className = 'topbar-meta';
+
+    const syncChip = document.createElement('span');
+    syncChip.id = 'syncModeChip';
+    syncChip.className = 'sync-chip';
+    syncChip.textContent = 'Storage: Local';
+
     const chip = document.createElement('span');
     chip.className = 'user-chip';
     chip.textContent = `${session.name} \u00b7 ${roleLabel}`;
-    logoutLink.parentNode.insertBefore(chip, logoutLink);
+
+    meta.append(syncChip, chip);
+    logoutLink.parentNode.insertBefore(meta, logoutLink);
+
+    if (typeof ProjectHubAPI !== 'undefined') {
+      ProjectHubAPI.updateSyncBadge();
+    }
   }
 }
 
@@ -361,7 +379,7 @@ function initLoginForm() {
 
     if (!result.ok) {
       showError(result.error);
-      return; // stay on the login page
+      return;
     }
     window.location.href = 'dashboard.html';
   });

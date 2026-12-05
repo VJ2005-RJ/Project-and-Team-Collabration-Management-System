@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About ProjectHub - Web architecture, Bootstrap showcase, jQuery AJAX feed, and syllabus mapping.">
+  <title>About &mdash; ProjectHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="about.css">
+  <link rel="stylesheet" href="access.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="dashboard.html"><span class="brand-mark"></span>ProjectHub</a>
+    <nav class="nav" aria-label="Main">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="projects.html">Projects</a>
+      <a href="team.html">Team</a>
+      <a href="tasks.html">Tasks</a>
+      <a href="project-details.html">Project details</a>
+      <a href="reports.html">Workspace</a>
+      <a href="about.html" class="active" aria-current="page">About</a>
+    </nav>
+    <a class="logout" href="index.html">Log out</a>
+  </header>
+
+  <main class="page">
+    <div id="phFeedbackRegion" aria-live="polite"></div>
+
+    <div class="page-head">
+      <div>
+        <h1>About project</h1>
+        <p>Architecture, Technologies &amp; Complete Web Development Syllabus Integration</p>
+      </div>
+    </div>
+
+    <section class="about">
+      <article class="intro">
+        <h2>Project and Team Collaboration Management System</h2>
+        <p>ProjectHub combines semantic HTML5, modern CSS3 (Flexbox, Grid, combinators, pseudo-classes, tooltips, filters, and media queries), Bootstrap 5, ES6+ OOP JavaScript, jQuery &amp; AJAX, Fetch/XHR + JSON Server, and a React.js Workspace.</p>
+        <p>Access is controlled with Role-Based Access Control (RBAC): passwords are verified via PBKDF2-SHA256 before creating an 8-hour session, and every data mutation calls <code>requirePermission()</code>.</p>
+        <blockquote cite="https://developer.mozilla.org/en-US/docs/Web/Security">
+          <q>Good web architecture separates presentation, state, and permission enforcement cleanly across modules.</q>
+          <footer class="mt-2 small opacity-75">&mdash; <cite>ProjectHub Engineering Notes</cite></footer>
+        </blockquote>
+      </article>
+
+      <aside class="side">
+        <div class="box">
+          <h3>Technologies used</h3>
+          <ul class="chips">
+            <li>HTML5 &amp; Semantic Tags</li>
+            <li>CSS3 Grid &amp; Flexbox</li>
+            <li>Bootstrap 5.3</li>
+            <li>ES6+ Classes &amp; OOP</li>
+            <li>Web Crypto PBKDF2</li>
+            <li>jQuery 3.7 &amp; $.ajax</li>
+            <li>Fetch API &amp; XHR</li>
+            <li>JSON Server</li>
+            <li>React 18 &amp; JSX</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Core features</h3>
+          <ul class="features">
+            <li>Dynamic Projects &amp; Pagination</li>
+            <li>Persistent Project Checklists</li>
+            <li>Team &amp; Member Provisioning</li>
+            <li>Priority Task Tracker</li>
+            <li>Role-Based Access Control</li>
+            <li>React Kanban &amp; Flux Store</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Bootstrap Carousel Showcase -->
+    <section class="showcase-section" aria-label="Feature highlights">
+      <div id="featureCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="carousel-card">
+              <span class="badge ph-badge mb-2">Module 1 &bull; Bootstrap &amp; CSS3</span>
+              <h3 class="h4 mb-2">Responsive Grids, Modals, Alerts, Pagination &amp; Carousels</h3>
+              <p class="mb-0">Custom CSS variables harmonize with Bootstrap 5 components without breaking ProjectHub&apos;s visual identity.</p>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="carousel-card">
+              <span class="badge ph-badge mb-2">Module 2 &bull; APIs, XHR, Fetch &amp; jQuery</span>
+              <h3 class="h4 mb-2">Dual-Mode Persistence: JSON Server + LocalStorage Fallback</h3>
+              <p class="mb-0">Uses <code>XMLHttpRequest</code> probing, <code>fetch()</code> mutations, and <code>$.ajax()</code> activity loading automatically.</p>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="carousel-card">
+              <span class="badge ph-badge mb-2">Module 2 &bull; React.js + Babel + Flux</span>
+              <h3 class="h4 mb-2">Interactive Kanban Board &amp; Hash Router Workspace</h3>
+              <p class="mb-0">Reusable JSX components, props, controlled forms, and Flux unidirectional updates live inside the Workspace tab.</p>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#featureCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#featureCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- jQuery AJAX Activity Log + Sandboxed Responsive Iframe -->
+    <section class="row g-4 mt-2">
+      <div class="col-lg-6">
+        <div class="box h-100">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="mb-0">Live Activity (jQuery &amp; $.ajax)</h3>
+            <button type="button" id="refreshActivityBtn" class="btn-ghost-sm">Refresh via $.ajax</button>
+          </div>
+          <ul id="jqueryActivityList" class="list-group list-group-flush"></ul>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="box h-100">
+          <h3>Sandboxed Architecture Preview (&lt;iframe&gt;)</h3>
+          <figure>
+            <iframe
+              class="iframe-frame"
+              title="ProjectHub Web Architecture Diagram"
+              sandbox=""
+              loading="lazy"
+              srcdoc="<!DOCTYPE html><html><body style='margin:0;padding:18px;font-family:Segoe UI,sans-serif;background:#f8faf9;color:#0f2a2b'><h4 style='margin:0 0 8px'>Client &harr; API Architecture</h4><p style='margin:0 0 10px;font-size:13px;color:#4b6263'>Rendered safely inside a sandboxed HTML5 iframe (<code>sandbox=&quot;&quot;</code>).</p><div style='display:flex;gap:8px;flex-wrap:wrap;font-size:12px'><span style='background:#dcefed;padding:6px 10px;border-radius:8px'>1. UI (HTML/CSS/BS5/React)</span><span style='background:#fbeccb;padding:6px 10px;border-radius:8px'>2. RBAC &amp; OOP (auth/models)</span><span style='background:#dff1e8;padding:6px 10px;border-radius:8px'>3. Fetch/XHR/jQuery &rarr; JSON Server</span></div></body></html>">
+            </iframe>
+            <figcaption class="small text-muted mt-2">Isolated inline document via <code>sandbox</code> attribute preventing script execution.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Syllabus Coverage Table (jQuery Live Filter) -->
+    <section class="box mt-4">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <h3 class="mb-0">Syllabus Topic Implementation Map</h3>
+        <input type="search" id="syllabusFilter" class="form-control form-control-sm" style="max-width:260px;" placeholder="Filter topics (jQuery)..." aria-label="Filter syllabus topics">
+      </div>
+      <div class="table-responsive">
+        <table id="syllabusTable" class="table table-hover align-middle mb-0">
+          <caption class="small text-muted">Complete mapping of Module 1 &amp; Module 2 topics applied across ProjectHub.</caption>
+          <thead>
+            <tr>
+              <th>Module</th>
+              <th>Topic</th>
+              <th>Where Applied in ProjectHub</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Module 1</td><td>Semantic HTML, Entities, Forms, Tables, Iframes</td><td>All pages, login credentials box, datalist, sandboxed iframe, structured tables</td></tr>
+            <tr><td>Module 1</td><td>CSS Box Model, Flexbox, Grid, Combinators, Tooltips, Filters</td><td>Shared <code>common.css</code> + page grids, <code>[data-tooltip]</code>, <code>backdrop-filter</code></td></tr>
+            <tr><td>Module 1</td><td>Responsive CSS &amp; Media Queries</td><td>Mobile topbar &amp; grid breakpoints in <code>common.css</code> &amp; page styles</td></tr>
+            <tr><td>Module 1</td><td>Bootstrap 5 (Grid, Alerts, Badges, Modals, Pagination, Carousel)</td><td>Projects pagination, Carousel, dismissible Alerts, Confirm/Edit Modals</td></tr>
+            <tr><td>Module 2</td><td>JS Operators, Scope, Strict Mode, RegExp, Advanced Arrays</td><td><code>'use strict'</code>, <code>EMAIL_REGEX</code>, <code>reduce/filter/map/sort</code> in <code>dashboard.js</code> &amp; <code>models.js</code></td></tr>
+            <tr><td>Module 2</td><td>Functions, Closures, Prototypes, ES6 Classes &amp; OOP</td><td><code>AuditEntry</code> prototype, <code>ProjectModel</code>/<code>TeamModel</code>/<code>TaskModel</code> + Flux closure</td></tr>
+            <tr><td>Module 2</td><td>Async JS (Event Loop, Callbacks, Promises, Async/Await)</td><td>PBKDF2 Web Crypto auth &amp; <code>Promise.all</code> hydration in <code>api.js</code></td></tr>
+            <tr><td>Module 2</td><td>jQuery DOM, Events, Effects, Traversing &amp; $.ajax</td><td><code>jquery-ui.js</code>: <code>slideToggle</code>, <code>fadeIn</code>, <code>closest/siblings</code>, <code>$.ajax</code></td></tr>
+            <tr><td>Module 2</td><td>XMLHttpRequest, Fetch API &amp; JSON Server</td><td><code>api.js</code> XHR probe, Fetch CRUD sync, and <code>db.json</code> endpoints</td></tr>
+            <tr><td>Module 2</td><td>React.js, JSX, Babel, Components, Props, State, Router &amp; Flux</td><td><a href="reports.html">Workspace (<code>reports.html</code>)</a> Kanban, Reports &amp; Hash Router</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 ProjectHub &mdash; Modules 1 &amp; 2 Complete</span>
+    <a href="reports.html">Open React Workspace &rarr;</a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="js/models.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/nav.js" defer></script>
+  <script src="js/jquery-ui.js" defer></script>
+</body>
+
+</html>
